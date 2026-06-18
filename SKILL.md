@@ -230,7 +230,7 @@ C는 두 종류로 구분:
 
 C-2 응용 불가 위험 신호:
 - AWS/GCP/Azure가 이미 해당 OSS를 관리형으로 제공 중 (검색: `"[OSS명] AWS managed"`)
-- SSPL/BSL 라이선스 → 상업적 호스팅 금지 (tldrlegal.com 확인)
+- SSPL/BSL(Business Source License) 라이선스 → 상업적 호스팅 금지. 라이선스 확인은 해당 GitHub 레포의 LICENSE 파일 직접 확인이 가장 확실함 (tldrlegal.com·choosealicense.com 모두 이 라이선스 미수록)
 - OSS가 너무 단순해서 관리형으로도 부가가치 없음 (셀프호스팅이 10분 이내면 아무도 돈 안 냄)
 
 **C-1 (플랫폼) 위에서 돈 버는 패턴:**
@@ -421,7 +421,7 @@ GitHub Issues (오픈소스 경쟁사 있는 경우):
 - **체크 3 실패 ≠ 전면 중단**: Reddit 고통 글 5개 미만이라도 "수요는 있으나 고통 불명확" 경고로 처리하고 계속 진행. 완전 중단(판정 B)은 수요 자체가 없을 때만.
 - **IndieHackers 직접 검색 불가**: 완전한 SPA로 WebFetch 및 브라우저 MCP navigate 모두 빈 HTML 반환. 키워드 검색은 반드시 Tavily로 `site:indiehackers.com "[검색어]"` 형태로 우회.
 - **pypistats.org 간헐적 429**: 첫 요청에서 레이트리밋 발생 가능. 5초 대기 후 재시도하면 성공. 재시도 없이 "접근 실패"로 처리하지 말 것.
-- **tldrlegal.com SSPL·BSL 없음**: SSPL(Server Side Public License), BSL(Business Source License) 등 최신 비주류 라이선스는 데이터베이스에 없어 404 반환. `choosealicense.com` 또는 해당 라이선스 공식 페이지로 대체.
+- **tldrlegal.com + choosealicense.com 모두 SSPL·BSL 없음**: SSPL(MongoDB Server Side Public License), BSL(Business Source License, HashiCorp·MariaDB 등 사용) 모두 두 사이트에 없음 (2026-06 실측). ⚠️ choosealicense.com에는 "BSL 1.0"이 있으나 이는 완전히 다른 라이선스인 **Boost Software License**(상업적 사용 허용)임 — 혼동하면 반대의 결론 도출. SSPL·BUSL 확인 방법: 해당 OSS의 **GitHub LICENSE 파일을 직접 읽는 것**이 유일한 확실한 방법.
 - **Product Hunt 추천 수·출시일 JS 렌더링**: WebFetch로는 제품명·설명까지만 수집 가능. 추천 수(upvotes)와 정확한 출시일은 브라우저 MCP로 접근 가능. **접근 방법**: `/leaderboard/daily/YYYY/M/D` URL로 이동하면 순위·추천 수·날짜가 accessibility tree에 직접 표시됨 (2026-06 실측: Framer 3.0 = 456 upvotes, 2026-06-17 출시). 검색 페이지(`/search?q=`)는 추천 수 없으므로 리더보드 경로를 사용할 것.
 - **npmtrends.com 차트 전용 사이트**: 수치 데이터는 npm 공식 API(`api.npmjs.org/downloads/range/[기간]/[패키지명]`)로 직접 수집. 여러 패키지 비교 시 각각 별도 요청.
 - **AppSumo 전체 데이터 정적 HTML 포함**: 제품명·가격·리뷰 수 전부 WebFetch로 수집 가능. 브라우저 MCP 불필요 (2026-06 실측, 189개 제품 확인).
