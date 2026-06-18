@@ -422,6 +422,6 @@ GitHub Issues (오픈소스 경쟁사 있는 경우):
 - **IndieHackers 직접 검색 불가**: 완전한 SPA로 WebFetch 및 브라우저 MCP navigate 모두 빈 HTML 반환. 키워드 검색은 반드시 Tavily로 `site:indiehackers.com "[검색어]"` 형태로 우회.
 - **pypistats.org 간헐적 429**: 첫 요청에서 레이트리밋 발생 가능. 5초 대기 후 재시도하면 성공. 재시도 없이 "접근 실패"로 처리하지 말 것.
 - **tldrlegal.com SSPL·BSL 없음**: SSPL(Server Side Public License), BSL(Business Source License) 등 최신 비주류 라이선스는 데이터베이스에 없어 404 반환. `choosealicense.com` 또는 해당 라이선스 공식 페이지로 대체.
-- **Product Hunt 추천 수·출시일 JS 렌더링**: WebFetch로는 제품명·설명까지만 수집 가능. 추천 수(upvotes)와 정확한 출시일은 브라우저 MCP 필요.
+- **Product Hunt 추천 수·출시일 JS 렌더링**: WebFetch로는 제품명·설명까지만 수집 가능. 추천 수(upvotes)와 정확한 출시일은 브라우저 MCP로 접근 가능. **접근 방법**: `/leaderboard/daily/YYYY/M/D` URL로 이동하면 순위·추천 수·날짜가 accessibility tree에 직접 표시됨 (2026-06 실측: Framer 3.0 = 456 upvotes, 2026-06-17 출시). 검색 페이지(`/search?q=`)는 추천 수 없으므로 리더보드 경로를 사용할 것.
 - **npmtrends.com 차트 전용 사이트**: 수치 데이터는 npm 공식 API(`api.npmjs.org/downloads/range/[기간]/[패키지명]`)로 직접 수집. 여러 패키지 비교 시 각각 별도 요청.
 - **AppSumo 전체 데이터 정적 HTML 포함**: 제품명·가격·리뷰 수 전부 WebFetch로 수집 가능. 브라우저 MCP 불필요 (2026-06 실측, 189개 제품 확인).
