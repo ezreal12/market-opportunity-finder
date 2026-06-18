@@ -358,7 +358,7 @@ GitHub Issues (오픈소스 경쟁사 있는 경우):
 |------|------|---------|---------|
 | **Google Trends** | 트렌드 방향, 지속성, 브랜드 비교 | 완전 무료 | 브라우저 MCP 필수 (차트 JS 렌더링, screenshot 필요) |
 | **Google Ads 키워드 플래너** | 검색량, CPC | 무료 (Google Ads 계정 필요), 정확값 대신 범위 제공 | 브라우저 MCP 필수 (로그인 + 분업 패턴) |
-| **Reddit Pro Trends** | 커뮤니티 수요 신호, 경쟁사 키워드 추적 | 무료 (사업자 계정 필요), 영어만 | 브라우저 MCP 필수 (로그인 필요) |
+| **Reddit Pro Trends** | 커뮤니티 수요 신호, 경쟁사 키워드 추적 | 완전 무료 (Reddit Pro 계정 필요, reddit.com/business), 영어만 | 브라우저 MCP 필수 (로그인 필요) |
 | **Product Hunt** | 실패 제품 아카이브, 최신 출시 확인 | 완전 무료 | 브라우저 MCP 필수 (추천 수·출시일은 JS 렌더링) |
 | **IndieHackers** | 실패 후기, 창업자 인터뷰 | 완전 무료 | 브라우저 MCP 필수 (완전한 SPA, 검색 기능 전체 JS 의존) |
 | **AlternativeTo.net** | 카테고리 내 대안 목록 | 완전 무료 | 직접 접근 가능 (WebFetch, 2026-06 실측) |
@@ -372,7 +372,7 @@ GitHub Issues (오픈소스 경쟁사 있는 경우):
 | **npm 공식 API** | JS 패키지 다운로드 비교 (npmtrends 대체) | 완전 무료 | 직접 접근 가능 (`api.npmjs.org`, 2026-06 실측) |
 | **pypistats.org** | Python 패키지 다운로드 통계 | 완전 무료 (간헐적 429, 재시도 필요) | 직접 접근 가능 (공개 API, 재시도 로직 필요, 2026-06 실측) |
 | **Stack Overflow 개발자 설문** | 기술 카테고리 채택률 (연 1회 공개) | 완전 무료 | 직접 접근 가능 (`survey.stackoverflow.co/[연도]/technology/`, 2026-06 실측) |
-| **tldrlegal.com** | OSS 라이선스 상업적 사용 허용 여부 | 완전 무료 | 직접 접근 가능 (주요 라이선스만, SSPL·BSL 없음 → choosealicense.com 대체, 2026-06 실측) |
+| **tldrlegal.com** | OSS 라이선스 상업적 사용 허용 여부 | 완전 무료 | 직접 접근 가능 (주요 라이선스만, SSPL·BSL 없음 → GitHub LICENSE 파일 직접 확인, 2026-06 실측) |
 | **Naver DataLab** | 한국 시장 트렌드, 연령/성별 분포 | 완전 무료 | 브라우저 MCP 필수 (차트 JS 렌더링) |
 
 ---
