@@ -118,7 +118,10 @@ Google Ads 키워드 플래너로 각 트렌드의 CPC(클릭당 입찰가) 확�
 ### Step 2: 실패 사례 조사 (Step 1에서 수요가 확인된 경우만)
 
 - **Product Hunt**: 해당 키워드로 검색 → 이미 시도됐다 실패한 제품 있는지 확인
-- **IndieHackers**: `"failed" "[키워드]"`, `"shut down" "[키워드]"`, `"discontinued"` 검색
+- **IndieHackers**: 완전한 SPA로 직접 키워드 검색 불가 → **Tavily로 `site:indiehackers.com "failed" "[키워드]"` 검색** (아래 3가지 쿼리 패턴 사용)
+  - `site:indiehackers.com "failed" "[키워드]"`
+  - `site:indiehackers.com "shut down" "[키워드]"`
+  - `site:indiehackers.com "discontinued" "[키워드]"`
   - 실패한 이유까지 파악 (왜 망했는가)
 
 **완료 조건 (두 조건 모두 충족해야 완료 선언 가능):**
@@ -353,24 +356,24 @@ GitHub Issues (오픈소스 경쟁사 있는 경우):
 
 | 도구 | 용도 | 무료 제한 | 접근 방식 |
 |------|------|---------|---------|
-| **Google Trends** | 트렌드 방향, 지속성, 브랜드 비교 | 완전 무료 | 브라우저 MCP 또는 직접 |
-| **Google Ads 키워드 플래너** | 검색량, CPC | 무료 (Google Ads 계정 필요), 정확값 대신 범위 제공 | 브라우저 MCP 필수 (분업 패턴) |
-| **Reddit Pro Trends** | 커뮤니티 수요 신호, 경쟁사 키워드 추적 | 무료 (사업자 계정 필요), 영어만 | 브라우저 MCP |
-| **Product Hunt** | 실패 제품 아카이브, 최신 출시 확인 | 완전 무료 | 브라우저 MCP 또는 직접 |
-| **IndieHackers** | 실패 후기, 창업자 인터뷰 | 완전 무료 | 브라우저 MCP 또는 직접 |
-| **AlternativeTo.net** | 카테고리 내 대안 목록 | 완전 무료 | 직접 접근 |
+| **Google Trends** | 트렌드 방향, 지속성, 브랜드 비교 | 완전 무료 | 브라우저 MCP 필수 (차트 JS 렌더링, screenshot 필요) |
+| **Google Ads 키워드 플래너** | 검색량, CPC | 무료 (Google Ads 계정 필요), 정확값 대신 범위 제공 | 브라우저 MCP 필수 (로그인 + 분업 패턴) |
+| **Reddit Pro Trends** | 커뮤니티 수요 신호, 경쟁사 키워드 추적 | 무료 (사업자 계정 필요), 영어만 | 브라우저 MCP 필수 (로그인 필요) |
+| **Product Hunt** | 실패 제품 아카이브, 최신 출시 확인 | 완전 무료 | 브라우저 MCP 필수 (추천 수·출시일은 JS 렌더링) |
+| **IndieHackers** | 실패 후기, 창업자 인터뷰 | 완전 무료 | 브라우저 MCP 필수 (완전한 SPA, 검색 기능 전체 JS 의존) |
+| **AlternativeTo.net** | 카테고리 내 대안 목록 | 완전 무료 | 직접 접근 가능 (WebFetch, 2026-06 실측) |
 | **G2.com** | 제품 리뷰 수 비교, 1~2점 불만 수집 | 수동 브라우징 무료 | 브라우저 MCP (직접 navigate 가능, 2026-06 실측) |
 | **Capterra** | 제품 비교, 리뷰 수집 | 수동 브라우징 무료 | 브라우저 MCP (직접 navigate 가능, 2026-06 실측) |
-| **Trustpilot** | 경쟁사 고객 불만 수집 | 수동 브라우징 무료 (로그인 없이 ~10페이지) | 브라우저 MCP |
-| **AppSumo** | 유사 도구 가격 신호, Q&A에서 고객 니즈 파악 | 무료 브라우징 | 브라우저 MCP 또는 직접 |
-| **SimilarWeb** | 플랫폼 트래픽 비교 (C-1 지배력 평가) | 하루 10~15 도메인 조회 (무료 계정 등록 시 완화) | 브라우저 MCP |
-| **GitHub** | OSS 건강도 (스타, 커밋, 기여자) | 완전 무료 | 직접 접근 |
-| **Docker Hub** | OSS 실제 사용량 (pull count 조회) | 완전 무료 | 직접 접근 |
-| **npmtrends.com** | JS 패키지 다운로드 비교 | 완전 무료 | 직접 접근 |
-| **pypistats.org** | Python 패키지 다운로드 통계 | 완전 무료 (API 1분 30회) | 직접 접근 |
-| **Stack Overflow 개발자 설문** | 기술 카테고리 채택률 (연 1회 공개) | 완전 무료 | survey.stackoverflow.co 직접 |
-| **tldrlegal.com** | OSS 라이선스 상업적 사용 허용 여부 | 완전 무료 | 직접 접근 |
-| **Naver DataLab** | 한국 시장 트렌드, 연령/성별 분포 | 완전 무료 | 브라우저 MCP 또는 직접 접근 |
+| **Trustpilot** | 경쟁사 고객 불만 수집 | 수동 브라우징 무료 (로그인 없이 ~10페이지) | 브라우저 MCP 필수 (SPA) |
+| **AppSumo** | 유사 도구 가격 신호, Q&A에서 고객 니즈 파악 | 무료 브라우징 | 직접 접근 가능 (WebFetch, 모든 데이터 정적 HTML 포함, 2026-06 실측) |
+| **SimilarWeb** | 플랫폼 트래픽 비교 (C-1 지배력 평가) | 하루 10~15 도메인 조회 (무료 계정 등록 시 완화) | 브라우저 MCP 필수 (JS-heavy SPA) |
+| **GitHub** | OSS 건강도 (스타, 커밋, 기여자) | 완전 무료 | 직접 접근 가능 (`api.github.com` 공개 API, 2026-06 실측) |
+| **Docker Hub** | OSS 실제 사용량 (pull count 조회) | 완전 무료 | 직접 접근 가능 (`/v2/repositories/` 공개 API, 2026-06 실측) |
+| **npm 공식 API** | JS 패키지 다운로드 비교 (npmtrends 대체) | 완전 무료 | 직접 접근 가능 (`api.npmjs.org`, 2026-06 실측) |
+| **pypistats.org** | Python 패키지 다운로드 통계 | 완전 무료 (간헐적 429, 재시도 필요) | 직접 접근 가능 (공개 API, 재시도 로직 필요, 2026-06 실측) |
+| **Stack Overflow 개발자 설문** | 기술 카테고리 채택률 (연 1회 공개) | 완전 무료 | 직접 접근 가능 (`survey.stackoverflow.co/[연도]/technology/`, 2026-06 실측) |
+| **tldrlegal.com** | OSS 라이선스 상업적 사용 허용 여부 | 완전 무료 | 직접 접근 가능 (주요 라이선스만, SSPL·BSL 없음 → choosealicense.com 대체, 2026-06 실측) |
+| **Naver DataLab** | 한국 시장 트렌드, 연령/성별 분포 | 완전 무료 | 브라우저 MCP 필수 (차트 JS 렌더링) |
 
 ---
 
@@ -416,3 +419,9 @@ GitHub Issues (오픈소스 경쟁사 있는 경우):
 - **키워드 플래너 버킷 범위**: 신규/무캠페인 Google Ads 계정은 검색량·CPC 정확값 대신 범위("10만~100만")만 표시. 캠페인 하나 이상 운영 중인 계정에서만 정확값 표시됨.
 - **브라우저 접근성은 변한다**: G2·Capterra·Glassdoor는 과거 차단됐으나 2026-06 현재 직접 navigate 가능. 정확한 상태는 쓰기 직전 1회 probe로 재확인.
 - **체크 3 실패 ≠ 전면 중단**: Reddit 고통 글 5개 미만이라도 "수요는 있으나 고통 불명확" 경고로 처리하고 계속 진행. 완전 중단(판정 B)은 수요 자체가 없을 때만.
+- **IndieHackers 직접 검색 불가**: 완전한 SPA로 WebFetch 및 브라우저 MCP navigate 모두 빈 HTML 반환. 키워드 검색은 반드시 Tavily로 `site:indiehackers.com "[검색어]"` 형태로 우회.
+- **pypistats.org 간헐적 429**: 첫 요청에서 레이트리밋 발생 가능. 5초 대기 후 재시도하면 성공. 재시도 없이 "접근 실패"로 처리하지 말 것.
+- **tldrlegal.com SSPL·BSL 없음**: SSPL(Server Side Public License), BSL(Business Source License) 등 최신 비주류 라이선스는 데이터베이스에 없어 404 반환. `choosealicense.com` 또는 해당 라이선스 공식 페이지로 대체.
+- **Product Hunt 추천 수·출시일 JS 렌더링**: WebFetch로는 제품명·설명까지만 수집 가능. 추천 수(upvotes)와 정확한 출시일은 브라우저 MCP 필요.
+- **npmtrends.com 차트 전용 사이트**: 수치 데이터는 npm 공식 API(`api.npmjs.org/downloads/range/[기간]/[패키지명]`)로 직접 수집. 여러 패키지 비교 시 각각 별도 요청.
+- **AppSumo 전체 데이터 정적 HTML 포함**: 제품명·가격·리뷰 수 전부 WebFetch로 수집 가능. 브라우저 MCP 불필요 (2026-06 실측, 189개 제품 확인).
