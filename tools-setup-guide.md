@@ -9,6 +9,8 @@ market-opportunity-finder 스킬이 사용하는 도구들을 처음 쓰기 전�
 
 | 도구 | 준비 내용 | 난이도 |
 |------|---------|-------|
+| WebSearch / WebFetch (Claude Code 내장) | 없음 — 기본 제공 | — |
+| Tavily MCP (선택, 권장) | 연결 시 검색 품질↑. 없으면 내장 도구로 대체 | ★ |
 | G2.com | 없음 — 바로 사용 가능 | — |
 | Capterra | 없음 — 바로 사용 가능 | — |
 | Google Trends | Chrome 창을 화면 앞으로 유지 | ★ |
@@ -17,6 +19,36 @@ market-opportunity-finder 스킬이 사용하는 도구들을 처음 쓰기 전�
 | Trustpilot | trustpilot.com 소비자 계정 가입 | ★★ |
 | Google Ads 키워드 플래너 | Google Ads 계정 생성 | ★★★ |
 | Reddit Pro Trends | Reddit 계정 + Reddit Pro 가입 | ★★★ |
+
+---
+
+## 0. 웹 리서치 도구 & 대체 사다리 (필수 개념)
+
+### 핵심 원칙: 웹 리서치는 어떤 경우에도 생략하지 않는다
+
+이 스킬은 IndieHackers·경쟁 조사·가격 조사 등에서 웹 검색을 많이 합니다. 일부 단계는 원래 **Tavily MCP**(외부 검색 도구)를 쓰도록 설계됐지만, **Tavily가 연결돼 있지 않은 세션도 있습니다.** 이때 "Tavily가 없으니 그 단계를 건너뛴다"는 것은 **금지**입니다 (SKILL.md 절대 규칙 2·3).
+
+대신 에이전트는 아래 **대체 사다리**를 위에서부터 끝까지 시도합니다:
+
+```
+1순위: Tavily (mcp__tavily__)         — 연결돼 있으면 사용
+2순위: WebSearch (Claude Code 내장)    — site: 연산자로 특정 사이트 검색
+3순위: WebFetch / curl                 — 페이지·공개 API 직접 수집
+4순위: 브라우저 MCP                     — 직접 navigate / 검색엔진 경유
+종착:  1~4 전부 실패 → 작업 일시중단 + 사용자에게 보고
+```
+
+### Tavily MCP 연결 (선택, 권장)
+
+Tavily는 필수가 아니지만, 연결돼 있으면 IndieHackers처럼 자바스크립트로만 동작하는 사이트의 검색이 더 정확합니다.
+
+- 연결돼 있으면: 에이전트가 자동으로 1순위로 사용합니다. 사용자가 할 일 없음.
+- 연결돼 있지 않으면: 에이전트가 2~4순위 도구로 자동 대체합니다. 역시 사용자가 할 일 없음.
+- 연결을 원하면: Claude Code의 MCP 설정에 Tavily 서버를 추가하면 됩니다 (Tavily API 키 필요, tavily.com에서 무료 키 발급).
+
+### 사용자가 알아둘 점
+
+에이전트가 **"이 사이트는 Tavily·웹 검색·WebFetch·브라우저 MCP로도 수집이 안 됩니다"** 라고 보고하며 작업을 멈추면, 그때만 사용자 조치(직접 브라우저로 열기 등)가 필요합니다. 그 전까지는 에이전트가 사다리를 알아서 타고 내려갑니다.
 
 ---
 
@@ -325,6 +357,7 @@ Reddit에서 사용할 닉네임입니다. 실명을 쓸 필요는 없습니다.
 | Reddit Pro 로그인 안 된 경우 | "Reddit Pro Trends 탭에서 로그인해주세요" | Chrome에서 Reddit Pro 로그인 |
 | SimilarWeb 조회 한도 도달 시 | "SimilarWeb 조회 한도에 도달했습니다. 로그인 상태를 확인해주세요" | 로그인 여부 확인, 필요시 재로그인 |
 | Trustpilot 페이지 제한 도달 시 | "Trustpilot 로그인이 필요합니다" | Chrome에서 Trustpilot 로그인 |
+| 웹 검색 사다리 전부 실패 시 | "Tavily·WebSearch·WebFetch·브라우저 MCP로도 [사이트/검색]을 수집 못 했습니다. 작업을 멈추고 보고드립니다" | 해당 페이지를 직접 브라우저로 열고 Connect, 또는 우회/스킵 여부 결정 |
 
 ---
 
