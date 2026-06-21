@@ -7,7 +7,7 @@
 
 | 도구 | 용도 | 무료 제한 | 접근 방식 |
 |------|------|---------|---------|
-| **Google Trends** | 트렌드 방향, 지속성, 브랜드 비교 | 완전 무료 | 브라우저 MCP 필수 (차트 JS 렌더링, screenshot 필요) |
+| **Google Trends** | 트렌드 방향(상승/하락 추세, *보조* 신호), 브랜드 비교 | 완전 무료 | 브라우저 MCP 필수 (차트 JS 렌더링, screenshot 필요) |
 | **Google Ads 키워드 플래너** | 검색량, CPC | 무료 (Google Ads 계정 필요), 정확값 대신 범위 제공 | 브라우저 MCP 필수 (로그인 + 분업 패턴) |
 | **Reddit Pro Trends** | 커뮤니티 수요 신호, 경쟁사 키워드 추적 | 완전 무료 (Reddit Pro 계정 필요, reddit.com/reddit-pro — 비즈니스 타입 선택 시 즉시 가입), 영어만 | 브라우저 MCP 필수 (로그인 필요) |
 | **Product Hunt** | 실패 제품 아카이브, 최신 출시 확인 | 완전 무료 | 브라우저 MCP 필수 (추천 수·출시일은 JS 렌더링) |
@@ -26,11 +26,31 @@
 | **tldrlegal.com** | OSS 라이선스 상업적 사용 허용 여부 | 완전 무료 | 직접 접근 가능 (주요 라이선스만, SSPL·BSL 없음 → GitHub LICENSE 파일 직접 확인, 2026-06 실측) |
 | **Naver DataLab** | 한국 시장 트렌드, 연령/성별 분포 | 완전 무료 | 브라우저 MCP 필수 (차트 JS 렌더링) |
 
+### 오디언스 소스 (Stage 0 — 오디언스 발굴)
+
+> Stage 0에서 "이미 결제하는/모여 있는 직군·셀러·머천트 모집단"을 찾는 데 쓰는 소스. 각 소스의 상세 URL·수집 절차·차단 이력은 **`references/audience-sources.md`** 참조.
+
+| 도구 | 용도 | 접근 도구 | 차단·주의 |
+|------|------|---------|---------|
+| **slofile** (slofile.com) | Slack 직군 그룹·멤버수·카테고리 → 전문 오디언스 목록화 | 🟢 WebFetch (대체로 정적) → 막히면 🟠 브라우저 MCP | 일부 목록은 JS 로드 가능 → probe 후 막히면 브라우저 MCP |
+| **Alura** | Etsy 카테고리별 베스트셀러 셀러·판매 신호 → 이미 결제하는 셀러 모집단 | 🟢 WebFetch (로그인 불필요) | 판매량은 추정치 표기일 수 있음 → 절대값 단정 금지 |
+| **Shopify App Store** | 카테고리 앱·리뷰수 → 머천트 지출 SW 역추적 + 빈칸(갭) 탐지 | 🟢 WebFetch → 막히면 🟠 브라우저 MCP | 일부 JS 렌더링 → 리뷰수·설치수가 안 보이면 브라우저 MCP |
+| **Marketplace Pulse** | Amazon 셀러 규모·집중도 | 🟢 WebFetch (무료 기사) | 유료벽 기사는 본문 일부만 노출 → 무료 기사만 신뢰 |
+| **WordPress.org 플러그인** | 설치수·리뷰·최종 업데이트 → 설치多·노후·저별점 갭 | 🟢 WebFetch/curl (설치수 공개·정적) | 정적이라 직접 열림 |
+| **frontpagemetrics** | 서브레딧 구독자수·성장 → 도달 규모·성장 니치 | 🟢 **curl (WebFetch 금지)** | ⚠️ WebFetch로 열면 도메인 변형(도박 사이트)이 뜰 수 있음 → 반드시 curl 사용. 최신성(마지막 갱신일) 재확인 필요 |
+| **discord.me** (보조) | Discord 서버 멤버수·카테고리 → 보조 오디언스 | 🟢 WebFetch → 막히면 🟠 브라우저 MCP | 일부 JS 렌더링 |
+
+> **회피·주의**: subredditstats(2023 데이터 동결)·redditlist(死)·disboard(403)·Facebook 그룹(로그인벽)은 Stage 0에서 피하거나 브라우저 MCP로만 접근.
+
 > **도구 선택 정신 (Ronacher "Code is all you need")**: 브라우저 MCP가 *필수*인 것(차트 JS 렌더링·로그인)만 브라우저로 하고, 가능한 것은 **공개 API·WebFetch·curl로 직접** 수집한다(GitHub·Docker Hub·npm·pypistats·AlternativeTo·AppSumo). 브라우저 MCP는 순차 실행이라 느리고 막히기 쉬우므로 최후 수단에 가깝다.
+
+> **봇차단 사이트의 정적 데이터파일은 직접 열린다**: 사이트 HTML이 봇을 차단(403)해도, 그 사이트가 호스팅하는 **정적 데이터파일(.xlsx/.csv/공개 API)은 직접 URL로 200**으로 열린다. 예: census `/naics/`(HTML)은 403이지만 `/naics/2022NAICS/6-digit_2022_Codes.xlsx`는 200 (curl + 브라우저 UA 헤더). 페이지가 막혔다고 데이터까지 포기하지 말고, 데이터파일 URL을 직접 시도한다.
 
 ---
 
 ## 브라우저 MCP 사용 규칙
+
+> **브라우저 MCP가 *진짜로* 필요한 이유는 3가지뿐**: ① 로그인(authwall·세션 필요), ② JS 차트·SPA(값이 JS로 렌더링되어 정적 HTML에 없음), ③ 봇차단(HTML 자체가 403/캡챠). 이 셋 중 하나가 아니면 **curl·WebFetch로 직접** 수집한다. (③ 봇차단이어도 정적 데이터파일은 위 도구 표의 census 패턴처럼 직접 열릴 수 있으니 먼저 시도.)
 
 이 스킬의 모든 브라우저 MCP 작업은 `browser-mcp-access` 스킬을 로드하여 해당 규칙을 따른다.
 
