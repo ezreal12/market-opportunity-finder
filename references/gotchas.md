@@ -36,7 +36,8 @@
 
 ## 수집 깊이·누락 함정
 
-- **'도구 없음'은 생략 사유가 아니다**: 지정 도구(예: Tavily)가 없으면 WebSearch→WebFetch/curl→브라우저 MCP 사다리로 끝까지 시도. 그래도 안 되면 일시중단+보고. "Tavily 없어서 IndieHackers 스킵"처럼 조용한 누락 절대 금지.
+- **차단 시 '투명 기록'은 '보고'가 아니다 (규칙 2)**: 1차 소스(Reddit·G2·Trustpilot 등)가 막히면 파일에 기록만 하고 2차/벤더 페이지로 진행하지 말 것. WebSearch→WebFetch/curl→브라우저 MCP까지 시도하고, 그래도 막히면 멈추고 사용자에게 보고. 여러 후보에서 같은 소스가 반복 차단되면 그 패턴(예: "8개 전부 Reddit 400")을 메인이 모아 규칙 2를 발동. 실행자=심판 단일 루프라 자기 위반을 못 보므로(silent failure), 핵심 산출물은 독립 적대 감사로 검증한다. (2026-06 실패: 8후보 전부 Reddit 차단을 조용히 우회 → 1차정독 0건·지불증거를 벤더 광고로 채움·무덤 탈락 0개, 독립 감사 3팀 4/10. 상세: .learnings/ERR-20260624-001)
+- **'도구 없음'은 생략 사유가 아니다**: 핵심 소스가 막히면 WebSearch→WebFetch/curl→브라우저 MCP 사다리로 끝까지 시도. 그래도 안 되면 일시중단+보고. "수집 안 돼서 IndieHackers 스킵"처럼 조용한 누락 절대 금지.
 - **'충분히 찾았다'는 satisficing이 깊이를 죽인다**: Stage 3에서 Product Hunt 몇 개 보고 끝내지 말 것. AlternativeTo/G2/Capterra는 필수. 완료 조건(상위 1~3위 리뷰 수·독점도)을 실제로 계산해야 완료다. (browser-mcp-access 규칙 4)
 - **신호 강한 후보를 빌드난이도로 조용히 버리지 말 것**: 정렬 기준을 "신호 세기"에서 "빌드 쉬움"으로 바꾸려면 그 전환을 md에 명시하고, 버리기 전 인접 기회(에코시스템)를 먼저 검토. (elevenlabs 57·openrouter 43이 claude skills 35보다 강한데 검토 없이 버려진 사례 재발 방지)
 - **1차 발화 페인 채굴(Stage 1)을 벤더 블로그로 대체 금지**: Reddit 고통 글은 본문을 직접 읽어야 한다. 해결책을 파는 회사 블로그(augmentcode·qodo 등)는 고통을 과장할 이해관계가 있어 1차 증거가 될 수 없다. Reddit 검색이 무관한 결과만 내면 정렬·표현을 바꿔 재시도하고, 그래도 안 되면 "고통 불명확"으로 기록.
@@ -54,7 +55,7 @@
 - **Trustpilot 10페이지 로그인 벽**: 로그인 없이 ~200개 리뷰까지만 무료 접근. 패턴 파악에는 충분하지만 전수 수집은 불가.
 - **키워드 플래너 버킷 범위**: 신규/무캠페인 Google Ads 계정은 검색량·CPC 정확값 대신 범위("10만~100만")만 표시. 캠페인 하나 이상 운영 중인 계정에서만 정확값 표시됨.
 - **브라우저 접근성은 변한다**: G2·Capterra·Glassdoor는 과거 차단됐으나 2026-06 현재 직접 navigate 가능. 정확한 상태는 쓰기 직전 1회 probe로 재확인.
-- **IndieHackers 직접 검색 불가**: 완전한 SPA로 WebFetch 및 브라우저 MCP navigate 모두 빈 HTML 반환. 키워드 검색은 데이터 수집 사다리(Tavily→WebSearch `site:indiehackers.com`→…)로 우회.
+- **IndieHackers 직접 검색 불가**: 완전한 SPA로 WebFetch 및 브라우저 MCP navigate 모두 빈 HTML 반환. 키워드 검색은 데이터 수집 사다리(WebSearch `site:indiehackers.com`→…)로 우회.
 - **pypistats.org 간헐적 429**: 첫 요청에서 레이트리밋 발생 가능. 5초 대기 후 재시도하면 성공. 재시도 없이 "접근 실패"로 처리하지 말 것.
 - **tldrlegal.com + choosealicense.com 모두 SSPL·BSL 없음**: SSPL(MongoDB), BSL(HashiCorp·MariaDB 등) 모두 두 사이트에 없음 (2026-06 실측). ⚠️ choosealicense.com의 "BSL 1.0"은 완전히 다른 **Boost Software License**(상업적 사용 허용)임 — 혼동하면 반대 결론. 확인 방법: 해당 OSS의 **GitHub LICENSE 파일 직접 읽기**(curl/WebFetch). 경로: `raw.githubusercontent.com/{owner}/{repo}/{branch}/LICENSE` 또는 `api.github.com/repos/{owner}/{repo}/license`(base64). ⚠️ GitHub API `license.name`은 BSL에 "Other"를 반환해 판별 불가 — 파일 본문 첫 줄을 읽어야 함.
 - **Product Hunt 추천 수·출시일 JS 렌더링**: WebFetch로는 제품명·설명까지만. 추천 수·정확한 출시일은 브라우저 MCP로 `/leaderboard/daily/YYYY/M/D` URL 이동 시 accessibility tree에 직접 표시됨 (2026-06 실측). 검색 페이지(`/search?q=`)는 추천 수 없음 → 리더보드 경로 사용.
