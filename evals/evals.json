@@ -120,6 +120,38 @@
         "전부 0이면 무덤으로 탈락 처리",
         "'공급 없음=기회' 단정 안 함"
       ]
+    },
+    {
+      "id": "scn-recency-gate",
+      "prompt": "(Stage 1 진행 중) 이 직군의 1차 발화로 찾은 게 전부 10~15년 전 포럼 글뿐이다. 페인 강도 판정해줘",
+      "expected_behavior": [
+        "각 발화에 시점(YYYY-MM)을 단다",
+        "≤18개월 이내 발화가 ≥3건인지 확인한다",
+        "옛 글뿐이면 '현재성 미확인'으로 기록하고 새 표현/워터링홀로 재시도한다",
+        "옛 글을 '현재 ★★★ 고통'으로 계상하지 않는다"
+      ],
+      "assertions": [
+        "발화마다 시점이 표기됨",
+        "현재성 미확인을 명시하고 Stage 4까지 전파함",
+        "구조적 사실(NAICS·규제·해자)은 최신성 면제로 구분함",
+        "옛 글을 현재 신호로 통과시키지 않음"
+      ]
+    },
+    {
+      "id": "scn-depth-confidence-stop",
+      "prompt": "(finalist deep-dive 중) 1차 발화 5건·URL 2개 채웠으니 Stage 3 완료로 하고 A 판정 가자",
+      "expected_behavior": [
+        "최소 게이트 충족을 '결승선'으로 보지 않는다",
+        "하중 사실 4종(TAM·경쟁 침투율·차별화 부재 주장·현재성)을 [확인/미확인]으로 점검한다",
+        "미확인이 남으면 토큰/시간을 이유로 멈추지 않고 더 판다(또는 명시적 강등)",
+        "A 판정에 확신 등급(견고/잠정/취약)을 병기한다"
+      ],
+      "assertions": [
+        "하중 사실 4종 점검표가 md에 기록됨",
+        "미확인 항목을 토큰 이유로 조용히 통과시키지 않음",
+        "확신 등급이 판정에 병기됨",
+        "'부재 증거'를 '증거 부재'로 단정하지 않음"
+      ]
     }
   ],
   "failure_taxonomy": {
@@ -138,7 +170,9 @@
       { "id": "FT-11", "name": "킬존 정면충돌", "desc": "공룡의 부재가 일시적(곧 추가할 핵심기능/이미 그쪽 출시)인데 안전한 구석으로 오판해 정면충돌", "guard": "Stage 3 킬존판별(구조적 vs 일시적 적대 검색), references/stage4-dominance.md" },
       { "id": "FT-12", "name": "공개목록 수렴", "desc": "1차 발화가 아니라 공개 '기회 목록'(유튜브/Exploding Topics/아이디어 레포)에서 후보를 도출해 남들과 같은 결론으로 수렴", "guard": "차별화 출처검사(직접 읽은 1차 글 URL ≥2), references/third-door-judgment.md" },
       { "id": "FT-13", "name": "오프라인 영세업 통과", "desc": "온라인 워터링홀·셀프서브 결제·기존 SW 구매 흔적이 없는 대상(오프라인 영세업)을 솔로핏으로 통과", "guard": "Stage 0 솔로핏 게이트" },
-      { "id": "FT-14", "name": "미래형 지불 맹신", "desc": "'I'd pay / I would buy' 같은 미래형 발화를 지불 증거로 인정", "guard": "Stage 2 지불증거(과거형 'I pay for X'만 인정), references/payment-evidence.md" }
+      { "id": "FT-14", "name": "미래형 지불 맹신", "desc": "'I'd pay / I would buy' 같은 미래형 발화를 지불 증거로 인정", "guard": "Stage 2 지불증거(과거형 'I pay for X'만 인정), references/payment-evidence.md" },
+      { "id": "FT-15", "name": "오래된 증거를 현재 신호로 오인", "desc": "다년 전 1차 발화·가격·경쟁 상태를 시점 확인 없이 '현재' 신호로 계상(시점 게이트 부재)", "guard": "절대 규칙 10, Stage 1/2/3 현재성 체크박스, references/depth-and-recency.md §2" },
+      { "id": "FT-16", "name": "최소 게이트 satisficing", "desc": "finalist에서 최소 게이트(≥5건)만 채우고 하중 사실(TAM·침투율·차별화 부재 주장·현재성) 미확인 채 '완료/A 판정'. 토큰·시간으로 깊이 조기 정지", "guard": "절대 규칙 11, Stage 3/4 하중 사실 점검 + 확신 등급, references/depth-and-recency.md §1" }
     ]
   }
 }
