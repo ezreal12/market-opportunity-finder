@@ -23,10 +23,11 @@
 | **Shopify App Store** | 🟢 WebFetch→🟠 | 카테고리별 앱 + 리뷰수 | 머천트가 지출하는 SW 역추적 + 빈칸 | 무료 (일부 JS) |
 | **Marketplace Pulse** | 🟢 WebFetch | Amazon 셀러 집중도 | 셀러 규모·집중도(이미 결제하는 셀러) | 무료 (무료기사) |
 | **WordPress.org 플러그인** | 🟢 WebFetch/curl | 설치수 + 리뷰 + 최종업뎃 | 설치수 = 실사용 규모(유일 공개) | 무료 (설치수 공개·정적) |
-| **frontpagemetrics** (서브레딧) | 🟢 curl만 (WebFetch 금지) | 구독자수 + 성장 | 도달 규모·성장 니치(구매력 단서 약함) | 무료 (단 최신성 재확인) |
-| **discord.me / top.gg** (보조) | 🟢 WebFetch→🟠 | 서버 멤버수·카테고리(top.gg 개별 멤버수, discord.me 카테고리 집계) | 보조 오디언스(취미 위주) | 무료 (일부 JS) |
+| **서브레딧 규모** — `reddit.com/r/<서브레딧>/about.json` (2026-07-30 대체) | 🟠 browsermcp (curl은 403) | `subscribers` 필드로 정확한 구독자수 | 도달 규모·성장 니치(구매력 단서는 약함, 크기 측정용) | 무료 (browsermcp 필요) |
+| **top.gg** (Discord 서버, 보조) | 🟢 WebFetch→🟠 | 개별 서버 멤버수 | 보조 오디언스(취미 위주) | 무료 (일부 JS). ⚠️ 403 빈발 시 browsermcp로 재시도 |
 
-> **frontpagemetrics 주의**: WebFetch 루트는 도박사이트 변형이 뜬다 → 반드시 **curl**로 접근. 데이터 최신성은 미확정이라 쓸 때 재확인.
+> **⚠️ frontpagemetrics.com·discord.me는 도메인이 매각되어 완전히 다른 사이트가 됐다(2026-07-30 확인, 이전엔 "WebFetch만 조심"이었으나 지금은 curl로도 동일 현상 — 도메인 자체가 재활용됨)**: frontpagemetrics.com은 한국어 바카라/카지노 제휴 사이트로, discord.me는 디시인사이드 콘텐츠로 완전히 바뀌었다(로컬 resolver·Cloudflare DoH 교차 확인으로 DNS 오염이 아님을 배제, 진짜로 도메인 소유자가 바뀐 것). **이 두 사이트를 오디언스 발굴 소스로 더 이상 사용하지 않는다.** 서브레딧 크기는 위 표의 `reddit.com/r/X/about.json` + browsermcp로 대체한다.
+> **⚠️ subredditstats.com도 신뢰하지 않는다**: "Reddit API 유료화 이후 데이터가 낡고 부정확하다"고 사이트 자신이 경고문을 띄우고 있으며, 실측 대조 결과 실제 구독자수 대비 **최대 1.9배 과소 계상**됐다(2026-07-30 실측, 예: r/freelance 실제 688,897명 vs subredditstats 356,342명 표기). 차단됐다고 이 사이트로 대체하면 서브레딧 규모를 절반 가까이 잘못 계상하게 된다 — 절대 1차 증거로 쓰지 않는다.
 
 ---
 
@@ -34,7 +35,7 @@
 
 1. **slofile** — 전문 오디언스 + 멤버수 + 직군 필터. 직군별로 묶인 전문가 집단을 데스크에서 나열하기에 가장 강력.
 2. **마켓플레이스 셀러 묶음** — Alura(Etsy) + Shopify App Store + Marketplace Pulse(Amazon). 이미 셀프서브로 결제하는 모집단이라 구매성향이 가장 확실.
-3. **frontpagemetrics** (조건부) — 서브레딧 크기 + 성장. 단 curl로만, 최신성 재확인 전제.
+3. **서브레딧 규모** (`reddit.com/r/X/about.json` + browsermcp) — 서브레딧 크기·성장 니치 확인. frontpagemetrics 폐지(아래 참조)로 이 방법으로 대체됨.
 
 ---
 
@@ -44,8 +45,10 @@
 
 | 소스 | 상태 |
 |---|---|
+| **frontpagemetrics.com** | **도메인 매각 — 한국어 바카라/카지노 제휴 사이트로 완전히 변경됨(2026-07-30 확인). curl·WebFetch 무관하게 사용 금지.** |
+| **discord.me** | **도메인 매각 — 디시인사이드 콘텐츠로 완전히 변경됨(2026-07-30 확인). 사용 금지.** |
 | **redditlist** | SSL 만료로 사망 |
-| **subredditstats** | 데이터 2023-12 동결 |
+| **subredditstats** | 데이터 2023-12 동결 + **실제 대비 최대 1.9배 과소 계상 확인(2026-07-30). 1차 증거로 쓰지 않는다.** |
 | **GummySearch** | 폐업(종료) |
 | **disboard** | Cloudflare 403 |
 | **Facebook 그룹** | 로그인·JS벽 → 비로그인 나열 불가 |

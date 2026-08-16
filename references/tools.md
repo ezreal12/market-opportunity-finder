@@ -51,8 +51,9 @@
 | **Shopify App Store** | 카테고리 앱·리뷰수 → 머천트 지출 SW 역추적 + 빈칸(갭) 탐지 | 🟢 WebFetch → 막히면 🟠 브라우저 MCP | 일부 JS 렌더링 → 리뷰수·설치수가 안 보이면 브라우저 MCP |
 | **Marketplace Pulse** | Amazon 셀러 규모·집중도 | 🟢 WebFetch (무료 기사) | 유료벽 기사는 본문 일부만 노출 → 무료 기사만 신뢰 |
 | **WordPress.org 플러그인** | 설치수·리뷰·최종 업데이트 → 설치多·노후·저별점 갭 | 🟢 WebFetch/curl (설치수 공개·정적) | 정적이라 직접 열림 |
-| **frontpagemetrics** | 서브레딧 구독자수·성장 → 도달 규모·성장 니치 | 🟢 **curl (WebFetch 금지)** | ⚠️ WebFetch로 열면 도메인 변형(도박 사이트)이 뜰 수 있음 → 반드시 curl 사용. 최신성(마지막 갱신일) 재확인 필요 |
-| **discord.me** (보조) | Discord 서버 멤버수·카테고리 → 보조 오디언스 | 🟢 WebFetch → 막히면 🟠 브라우저 MCP | 일부 JS 렌더링 |
+| ~~frontpagemetrics~~ | ~~서브레딧 구독자수·성장~~ | **사용 금지 (2026-07-30)** | **도메인이 매각되어 한국어 바카라/카지노 제휴 사이트로 완전히 변경됨. curl로도 동일 현상 확인(도메인 자체가 재활용된 것 — DNS 오염 아님, Cloudflare DoH로 교차 확인). 대체: `reddit.com/r/X/about.json` + browsermcp** |
+| ~~discord.me~~ (보조) | ~~Discord 서버 멤버수·카테고리~~ | **사용 금지 (2026-07-30)** | **도메인이 매각되어 디시인사이드 콘텐츠로 완전히 변경됨.** 대체: top.gg(개별 서버 멤버수, WebFetch→browsermcp) |
+| **서브레딧 규모** (frontpagemetrics 대체) | `reddit.com/r/<서브레딧>/about.json`의 `subscribers` 필드 | 🟠 browsermcp (curl은 403) | ⚠️ **subredditstats.com은 쓰지 않는다** — 자체 경고문("API 유료화 이후 데이터 낡음")이 있고, 실측 대비 최대 1.9배 과소 계상됨(2026-07-30 실측: r/freelance 실제 688,897명 vs subredditstats 356,342명) |
 
 > **회피·주의**: subredditstats(2023 데이터 동결)·redditlist(死)·disboard(403)·Facebook 그룹(로그인벽)은 Stage 0에서 피하거나 브라우저 MCP로만 접근.
 
